@@ -1,0 +1,55 @@
+appId: com.shopee.ph
+---
+- tapOn:
+    id: buttonProductAddCart
+
+# run commands when theres a variation panel for user to choose sizes/quantity 
+- runFlow:
+    when:
+      visible:
+        id: cartPanelTierVariation
+    commands:
+      - tapOn: Black
+      - tapOn: 2XL
+      - tapOn: Add to Cart
+
+# open cart
+- tapOn:
+    id: "buttonActionBarView"
+
+- assertVisible: .*${ITEM_TITLE}.*
+
+- runFlow:
+    when:
+      visible:
+        id: "buttonCheckBoxNotChecked"
+        index: 2
+    commands:
+      - tapOn: 
+          id: "buttonCheckBoxNotChecked"
+
+- tapOn:
+    id: "labelButtonCheckout"
+
+- scrollUntilVisible:
+    element:
+      id: "labelPaymentOption"
+- runFlow:
+    when:
+      visible:
+        id: "labelPaymentOption"
+    commands:
+    - tapOn:
+        id: "labelPaymentOption"
+
+- scrollUntilVisible:
+    element: "Cash on Delivery"
+- tapOn: "Confirm"
+
+# For user to go back to home page.
+- repeat:
+    while:
+      notVisible: "home_square_collection_view"
+    commands:
+      - tapOn:
+          id: "Back"

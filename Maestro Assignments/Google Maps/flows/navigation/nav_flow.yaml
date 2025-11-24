@@ -1,0 +1,57 @@
+appId: com.google.android.apps.maps
+---
+- tapOn: "Start"
+- runFlow:
+    when:
+      visible:
+        id: "com.google.android.apps.maps:id/dialog_body_text"
+        text: ".*Get turn-by-turn directions.*"
+    commands:
+    - tapOn: "Allow"
+- runFlow:
+    when:
+      visible:
+        id: "com.android.permissioncontroller:id/content_container"
+    commands:
+    - tapOn:
+        id: "com.android.permissioncontroller:id/permission_allow_button"
+- runFlow:
+    when:
+      visible:
+        id: "com.google.android.apps.maps:id/dialog_body_text"
+        text: ".*Google uses your and other people's navigation.*"
+    commands:
+    - tapOn: "Dismiss"
+
+- waitForAnimationToEnd:
+    timeout: 5500
+
+- runFlow:
+    when:
+      visible: "Philippines floods may affect your route"
+    commands:
+    - tapOn: "Dismiss"
+- tapOn: "Close navigation"
+- tapOn: "Start"
+- runFlow:
+    when:
+      visible:
+        id: "com.google.android.apps.maps:id/navigation_welcome_title_text"
+        text: "Welcome to Google Maps navigation"
+    commands:
+    - tapOn:
+        id: "android:id/button1"
+
+- swipe:
+    start: 50%, 0%
+    end: 50%, 50%
+
+- tapOn:
+    id: com.android.systemui:id/ongoing_action_text_button
+    text: Exit navigation
+
+- tapOn:
+    id: "com.android.systemui:id/back"
+
+- assertVisible:
+    id: "com.google.android.apps.maps:id/home_bottom_sheet_container"

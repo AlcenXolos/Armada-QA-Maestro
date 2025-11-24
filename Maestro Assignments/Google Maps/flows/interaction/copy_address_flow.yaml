@@ -1,0 +1,23 @@
+appId: com.google.android.apps.maps
+---
+# - repeat:
+#     times: 2
+#     commands:
+#       - tapOn:
+#           id: com.google.android.apps.maps:id/grippy
+
+# - tapOn: Activate to expand
+- swipe:
+    from:
+      id: com.google.android.apps.maps:id/grippy
+    direction: down
+
+- longPressOn:
+    point: 31%,86%
+- tapOn:
+    id: android:id/title
+    text: Copy address
+    label: "copy address"
+  
+- assertVisible: ".*Copied to clipboard.*"
+

@@ -1,0 +1,19 @@
+appId: com.google.android.apps.maps
+---
+- swipe:
+    start: "76%,23%"
+    end: "23%,70%"
+    duration: 334
+
+- runFlow:
+    file: ../layer/terrain_change_flow.yaml
+
+- longPressOn:
+    point: "23%,30%"
+
+- assertVisible:
+    id: "com.google.android.apps.maps:id/recycler_view"
+    label: "assert details of pin is visible"
+
+- runFlow:
+    file: "copy_address_flow.yaml"

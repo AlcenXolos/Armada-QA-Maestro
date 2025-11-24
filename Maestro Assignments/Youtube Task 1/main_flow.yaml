@@ -1,0 +1,31 @@
+appId: com.google.android.youtube
+---
+- launchApp: 
+    clearState: false
+
+# to check if youtube is running
+- assertVisible:
+    id: "youtube_logo"
+
+- runFlow:
+    when:
+      visible: 
+        id: "youtube_logo"
+    file: "feed_navigation/search_flow.yaml"
+
+- runFlow:
+    file: "video_player_control/video_player_flow.yaml"    
+
+- runFlow:
+    file: "content_engagement/content_engagement_flow.yaml"
+
+# Scrolling through feed
+- repeat:
+    times: 4
+    commands:
+        - "scroll"
+    label: "Scroll through the feed"
+
+# # playing another video
+# - tapOn:
+#     point: "50%, 60%"

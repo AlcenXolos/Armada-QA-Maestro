@@ -1,0 +1,33 @@
+appId: com.google.android.youtube
+env:
+  SEARCH_QUERY: "Kendrick Lamar"
+  SONG: "HUMBLE"
+---
+# searching query
+- tapOn: "Search"
+- tapOn:
+    id: "search_box"
+
+- inputText: "${SEARCH_QUERY} ${SONG}"
+- pressKey: "Enter"
+
+# scrolling until the song in the env var shows
+- scrollUntilVisible: 
+    element: "${SEARCH_QUERY} - ${SONG}.*"
+    centerElement: true
+    label: "Scroll until the song is now visible on screen"
+
+# plays video/song
+- tapOn:
+    text: "${SEARCH_QUERY} - ${SONG}.*"
+    label: "Tap on the searched song"
+
+- runFlow:
+    when:
+      visible: "Close ad panel"
+    file: "../skip_ad_flow.yaml"
+
+- runFlow:
+    when:
+      visible: "Ad Info"
+    file: "../skip_ad_flow.yaml"

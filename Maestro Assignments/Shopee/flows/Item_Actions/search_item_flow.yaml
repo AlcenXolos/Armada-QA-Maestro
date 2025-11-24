@@ -1,0 +1,38 @@
+appId: com.shopee.ph
+---
+# when a modal shows for advertisment, tap close
+# - runFlow:
+#     when:
+#       visible:
+#         id: "action_btn1"
+#     commands:
+#     - tapOn:
+#         id: "action_btn1"
+
+# run script to get the output object variables
+- runScript: "../../scripts/var.js"
+
+# search for a product
+- tapOn:
+    id: "prefill_banner"
+- inputText: ${output.SEARCH_QUERY}
+- hideKeyboard
+- pressKey: "Enter"
+
+- assertVisible:
+    id: "labelSearchBarKeyword"
+    text: .*${output.SEARCH_QUERY}.*
+
+# View details of the first item on the list
+- tapOn: 
+    id: StandardCard_0_mainpic
+    label: "View details of the first item on the list"
+
+- copyTextFrom:
+    id: "labelProductPageProductName"
+- runScript: "../../scripts/var.js"
+
+- runFlow:
+    file: "add_to_cart_flow.yaml"
+    env:
+      ITEM_TITLE: ${output.COPIED_ITEM_TEXT}

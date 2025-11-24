@@ -1,0 +1,41 @@
+appId: com.shopee.ph
+---
+# navigate to account page
+- tapOn: "tab_bar_button_me"
+
+- tapOn:
+    id: "buttonAccountSettings"
+
+- scrollUntilVisible: 
+    element: 
+      id: "btnLogout"
+
+- tapOn:
+    id: "btnLogout"
+
+# - scrollUntilVisible:
+#     element:
+#       id: "btnSwitchAccount"
+# - tapOn: "tab_bar_button_me"
+# - tapOn:
+#     id: "btnSwitchAccount"
+
+# tap on logout and confirm
+# - tapOn:
+#     id: "tv_logout"
+- tapOn:
+    id: "buttonDefaultPositive"
+
+- runFlow:
+    when:
+      visible: Fingerprint Authentication
+    commands:
+      - tapOn:
+          id: home_btn
+
+- runFlow:
+    when:
+      visible: Secure Your Account
+    commands:
+      - tapOn:
+          id: buttonDefaultNegative

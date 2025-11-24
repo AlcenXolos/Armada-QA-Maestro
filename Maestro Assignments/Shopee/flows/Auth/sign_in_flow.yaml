@@ -1,0 +1,59 @@
+appId: com.shopee.ph
+---
+- launchApp:
+    clearState: true
+    label: "Launch Application"
+
+- waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        id: "viewPager"
+    commands: 
+        - tapOn:
+            id: "btn"
+
+#sign in using facebook
+- tapOn: "tab_bar_button_me"
+- tapOn: "Login"
+
+- assertVisible:
+    id: "title_text"
+    text: "Log In"
+- tapOn: "Login with Facebook"
+
+- waitForAnimationToEnd
+
+# when a modal shows (like for modal for biometrics), tap ok
+- runFlow:
+    when:
+      visible:
+        id: "customViewFrame"
+    commands:
+    - tapOn:
+        id: "btnOK"       
+
+- runFlow:
+    when:
+      visible:
+        id: "labelActionBarTitle"
+    commands:
+    - tapOn:
+        id: "buttonActionBarIcon"
+
+- runFlow:
+    when:
+      visible:
+        id: "android:id/content"
+        optional: true
+    commands:
+    - tapOn:
+        id: "buttonDefaultNegative"
+        optional: true
+
+- assertVisible:
+    id: "dreMePageHeader"
+
+- tapOn: "tab_bar_button_home"
+- assertVisible: "home_square_collection_view"

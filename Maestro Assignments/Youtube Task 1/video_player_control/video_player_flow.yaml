@@ -1,0 +1,35 @@
+appId: com.google.android.youtube
+---
+
+# timeline bar
+- swipe:
+    start: 20%,29%
+    end: 50%,29%
+    label: adjust timeline timestamp
+# play
+- tapOn:
+    id: "play_button"
+    optional: true
+
+# full screen view
+- swipe:
+    start: "50%,20%"
+    end: "50%,0%"
+    label: "View in full screen"
+
+# skip video fast forward 10 secs
+- doubleTapOn:
+    id: fullscreen_engagement_panel_holder
+    label: "Skip forward 10 secs"
+
+# pause and exit full screen
+- doubleTapOn:
+    point: "50%, 50%"
+    delay: 2000
+    label: "Pause the video"
+
+- assertVisible:
+    id: "fullscreen_button"
+    label: "Check if the exit full screen is visible"
+    
+- tapOn: "Exit fullscreen"

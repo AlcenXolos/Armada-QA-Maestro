@@ -1,0 +1,46 @@
+appId: com.google.android.apps.maps
+---
+- launchApp:
+    clearState: true
+
+- assertVisible:
+    id: "com.google.android.apps.maps:id/home_bottom_sheet_container"
+    label: "assert google maps is running"
+
+- runFlow:
+    when:
+      visible:
+        text: .*New! Maps in dark theme.*
+    commands:
+      - tapOn: "Always in light theme"
+      - tapOn: "Save"
+
+- tapOn:
+    id: "com.google.android.apps.maps:id/fab_icon"
+    index: 1
+
+- tapOn:
+    id: "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+    label: "Allow accessing device location"    
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- runFlow:
+    when:
+      visible:
+        id: "com.google.android.gms:id/message"
+        text: .*To continue, your device will need to use Location Accuracy.*
+    commands:
+      - tapOn:
+          id: "android:id/button1"
+    label: "check for other permissions"
+
+- runFlow:
+    file: "interaction/swipe_press_flow.yaml"
+
+- runFlow:
+    file: "navigation/nav_flow.yaml"
+
+
+

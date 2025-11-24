@@ -1,0 +1,57 @@
+appId: com.google.android.youtube
+env: 
+  COMMENT: "Greatest!"
+---
+
+# check if the user already subscribed
+- runFlow:
+    when:
+      visible: "Options"
+    commands:
+        - tapOn: "Options"
+        - tapOn: "Unsubscribe from.*" #unsubscribe
+        - assertVisible: 
+            text: "Subscribe to.*" 
+            label: "Check if unsubscribed"
+        
+- tapOn: 
+    text: "Subscribe to.*" #subscribe
+    label: "Subscribe to the channel"
+
+# like the video
+- tapOn: "like this video along with.*"
+
+# Sharing via messages
+- tapOn: "Share"
+
+- scrollUntilVisible:
+    element:
+      text: "Messages"
+    direction: "Right"
+
+- tapOn: "Messages"
+
+- assertVisible: 
+    text: ".*SMS app.*"
+    label: "Check if in SMS app"
+
+
+- pressKey: "back"
+
+# open comments
+- tapOn:
+    point: "50%,51%"
+- tapOn:
+    point: "55%,91%"
+
+- inputText: ${COMMENT}
+    
+- tapOn: "Send comment"
+
+- assertVisible:
+    id: "message"
+    text: "Comment Added"
+    label: "Check if comment is added"
+    
+- tapOn:
+    id: "close_button"
