@@ -1,0 +1,42 @@
+appId: com.spotify.music
+---
+- launchApp:
+    clearState: false
+
+# checking for other permissions before proceeding to log in
+- runFlow:
+    when:
+      visible: Sharing your location gives better recommendations
+    commands:
+      - tapOn: Dismiss
+
+- assertVisible:
+    id: "com.spotify.music:id/spotify_logo_no_text"
+    optional: true
+
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/spotify_logo_no_text"
+    file: "flows/auth/login_flow.yaml"
+
+- tapOn: "Home, Tab 1 of 5"
+
+- runFlow:
+    file: "flows/searching/search_flow.yaml"
+
+- swipe:
+    start: 50%, 30%
+    end: 50%, 90%
+
+- runFlow:
+    file: "flows/playback/shuffle_play_flow.yaml"
+
+- runFlow:
+    file: "flows/playback/podcast_flow.yaml"
+
+- runFlow:
+    file: "flows/upsell/premium_settings_flow.yaml"
+
+- runFlow:
+    file: "flows/auth/logout_flow.yaml"

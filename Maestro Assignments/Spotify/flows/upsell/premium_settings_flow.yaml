@@ -1,0 +1,35 @@
+appId: com.spotify.music
+---
+- tapOn:
+    id: "com.android.systemui:id/home"
+- tapOn:
+    id: "com.android.systemui:id/capsule_item_top_layout"
+- tapOn:
+    id: "com.android.systemui:id/back"
+- swipe:
+    from:
+      id: "com.android.systemui:id/status_bar_contents"
+    direction: "DOWN"
+- tapOn:
+    id: "com.android.systemui:id/sec_action2"
+- assertNotVisible: "Download"
+- tapOn:
+    id: "com.android.systemui:id/media_header"
+- tapOn:
+    id: "com.android.systemui:id/back"
+- tapOn: "Home, Tab 1 of 5"
+- tapOn:
+    id: "com.spotify.music:id/faceheader_image"
+- tapOn: "Settings and privacy"
+- tapOn: "Go Premium"
+- scrollUntilVisible:
+    element:
+      text: "Available plans"
+- assertVisible:
+    text: "Available plans"
+    label: "Check Pricing Plans is Visible"
+
+- runFlow:
+    file: "../assertion.yaml"
+    env:
+        ELEMENTS_TO_CHECK_ARRAY: '["Individual", "Student", "Duo", "Family"]'

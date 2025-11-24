@@ -1,0 +1,57 @@
+appId: com.spotify.music
+# env:
+#   ELEMENTS_TO_CHECK_ARRAY: '["Recents", "Recommended for Today", "Made for You"]'
+---
+# Initialize the variables
+- runScript: 
+    file: "../scripts/script.js"
+    env:
+        ELEMENTS_TO_CHECK: ${ELEMENTS_TO_CHECK_ARRAY}
+
+# Loop until all elements are found
+# - repeat:
+#     while: 
+#         true: "${output.foundElements.length < output.elementsToCheck.length}"
+    # commands:
+# Scroll down to find "Recents"
+- repeat:
+    times: ${output.elementsToCheck.length}
+    commands:
+      - scrollUntilVisible:
+          element: ${output.elementsToCheck[output.iterations]}
+          direction: DOWN
+          timeout: 50000
+      - extendedWaitUntil:
+          visible: ${output.elementsToCheck[output.iterations]}
+          timeout: 5000 # Wait for the element to be visible
+      - evalScript: ${output.foundElements.push(output.elementsToCheck[output.iterations]);}
+      - evalScript: ${output.iterations++}
+
+- evalScript: ${output.iterations = 0}    
+
+# Scroll down to find "Recommended for today"
+# - scrollUntilVisible:
+#     element: ${output.elementsToCheck[1]}
+#     direction: DOWN
+#     timeout: 30000
+# - extendedWaitUntil:
+#     visible: ${output.elementsToCheck[1]}
+#     timeout: 5000
+# - evalScript: ${output.foundElements.push(output.elementsToCheck[1]);}
+    
+# # Scroll down to find "Made for You"
+# - scrollUntilVisible:
+#     element: ${output.elementsToCheck[2]}
+#     direction: DOWN
+#     timeout: 30000
+# - extendedWaitUntil:
+#     visible: ${output.elementsToCheck[2]}
+#     timeout: 5000
+# - evalScript: ${output.foundElements.push(output.elementsToCheck[2]);}
+
+# - evalScript: ${console.log(output.foundElements.length)}
+
+# Final assertion to ensure all elements are found
+- assertTrue: "${output.foundElements.length === output.elementsToCheck.length}" # Check if all elements are found
+
+- scroll

@@ -1,0 +1,46 @@
+appId: com.spotify.music
+---
+
+- tapOn: 
+    text: "next"
+    label: "verify next button is not working"
+
+- assertVisible: 
+    text: ".*left in the break"
+    label: "Check countdown timer"
+
+- assertVisible:
+    id: "com.spotify.music:id/subtitle"
+    text: "Advertisement.*"
+
+- assertVisible: 
+    id: "com.spotify.music:id/ad_info_row"
+    label: "Check next button is not working"
+
+- tapOn: "back"
+
+- tapOn:
+    id: "com.spotify.music:id/row_root"
+    index: 0
+    label: "play first song"
+
+- assertVisible:
+    id: "com.spotify.music:id/snackbar_text"
+    label: "Check message"
+
+- tapOn: 
+    id: "com.spotify.music:id/now_playing_bar_layout"
+
+- extendedWaitUntil: 
+    notVisible: 
+        id: "com.spotify.music:id/ad_info_row"
+    timeout: 100000
+
+- runFlow:
+    when:
+      notVisible: 
+        id: "com.spotify.music:id/ad_info_row"
+    commands:
+        - assertNotVisible: 
+            id: "com.spotify.music:id/ad_info_row"
+            label: "check if track is playing after ad"

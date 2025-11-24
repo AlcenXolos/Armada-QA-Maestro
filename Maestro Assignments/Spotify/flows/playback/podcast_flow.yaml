@@ -1,0 +1,27 @@
+appId: com.spotify.music
+---
+
+- tapOn: "Podcasts"
+- tapOn:
+    point: "50%,17%"
+- assertNotVisible:
+    id: "com.spotify.music:id/shuffle_button"
+- tapOn:
+    id: "com.spotify.music:id/button_play_and_pause"
+
+- runFlow:
+    when:
+      visible:
+          id: "com.spotify.music:id/ad_info_row"
+    file: "../advertisment_flow.yaml"
+
+- tapOn: "Skip 15 seconds"
+- tapOn:
+    point: "29%,60%"
+    label: "Skip back 15 seconds"
+- tapOn: "Playback speed"
+- tapOn:
+    id: "com.spotify.music:id/chip"
+    index: 1
+    label: "Set 1.2 speed"
+

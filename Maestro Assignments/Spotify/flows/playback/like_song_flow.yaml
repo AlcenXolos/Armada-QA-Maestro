@@ -1,0 +1,40 @@
+appId: com.spotify.music
+---
+
+- tapOn:
+    id: "com.spotify.music:id/card_root"
+    index: 1
+    label: "open public track"
+
+- tapOn: 
+    text: Download
+    optional: true
+    
+- tapOn:
+    id: "com.spotify.music:id/button_play_and_pause"
+
+- runFlow:
+    when:
+      visible:
+          id: "com.spotify.music:id/ad_info_row"
+    file: "../advertisment_flow.yaml"
+
+- tapOn:
+    id: "com.spotify.music:id/now_playing_bar_layout"
+- tapOn: 
+    text: "Add item"
+    label: "Like the song"
+- assertVisible:
+    id: "com.spotify.music:id/snackbar_text"
+    text: "Added to Liked Songs"
+    optional: true
+
+- copyTextFrom:
+    id: "com.spotify.music:id/track_info_view_title"
+- tapOn: "back"
+- tapOn: "Your Library.*"
+- tapOn: "Liked Songs"
+- assertVisible: "${maestro.copiedText}"
+
+# - tapOn: "Home.*"
+- tapOn: "Home, Tab 1 of 5"

@@ -1,0 +1,28 @@
+appId: com.spotify.music
+---
+
+- tapOn:
+    id: "com.spotify.music:id/queue_button"
+- tapOn:
+    id: "com.spotify.music:id/drag_handle"
+    index: 0
+
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/content"
+    commands:
+      - assertVisible:
+          text: "Want to reorder your queue?"
+          label: "check that reordering of queue is restricted"
+      - assertVisible: "Get Premium to play any song, any time."
+      - tapOn: "Dismiss"
+
+- tapOn: "back"
+
+- tapOn: "back"
+
+- tapOn: "Home, Tab 1 of 5"
+
+- runFlow:
+    file: "like_song_flow.yaml"

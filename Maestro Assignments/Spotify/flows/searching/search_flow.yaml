@@ -1,0 +1,42 @@
+appId: com.spotify.music
+---
+
+- longPressOn:
+    id: com.spotify.music:id/card_root
+    index: 0
+# checks that bottom sheet is displayed and the download is only available in premium
+- assertVisible:
+    id: com.spotify.music:id/design_bottom_sheet
+
+- runFlow:
+    when:
+        visible: "Download, Premium"
+    commands:
+        - assertVisible: "Download, Premium"
+
+- tapOn:
+    id: com.android.systemui:id/back
+
+- tapOn: Search, Tab 2 of 5
+- tapOn:
+    id: com.spotify.music:id/browse_search_bar_container
+- inputText: Taylor Swift
+
+# verify search suggestions is displayed
+- assertVisible:
+    id: com.spotify.music:id/query
+- pressKey: Enter
+
+# view artist 
+- tapOn:
+    id: com.spotify.music:id/row_root
+    index: 0
+
+# verify shuffle play button is enabled
+- assertVisible: Disable shuffle for this artist
+
+# running assertions
+- runFlow:
+    file: "../assertion.yaml"
+    env:
+        ELEMENTS_TO_CHECK_ARRAY: '["Popular", "Artist Pick"]'

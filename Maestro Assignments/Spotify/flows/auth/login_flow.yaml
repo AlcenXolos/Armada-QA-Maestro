@@ -1,0 +1,88 @@
+appId: com.spotify.music
+---
+
+- runFlow:
+    when:
+      visible: "Log in"
+    commands:
+    - tapOn: "Log in"
+
+# login via google account
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/title_text"
+        text: "Log in to Spotify"
+    commands:
+    - tapOn: "Continue with Google"
+
+# run this if google account picker container is present
+- runFlow:
+    when:
+      visible:
+        id: "com.google.android.gms:id/account_picker_container"
+    commands:
+    - tapOn: "alcen123123@gmail.com"
+
+# checking for other permissions before proceeding to log in
+- runFlow:
+    when:
+      visible: Sharing your location gives better recommendations
+    commands:
+      - tapOn: Dismiss
+
+#assertion to check if login works and loading of app is running
+- assertVisible: 
+    text: "Loading"
+    optional: true
+
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/design_bottom_sheet"
+    commands:
+        - runFlow:
+            when:
+              visible:
+                id: "com.spotify.music:id/samsung_nudge_title"
+            commands: 
+                - tapOn:
+                    id: "com.spotify.music:id/later_button"
+
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- runFlow:
+    when:
+      visible: primaryCta
+    commands:
+      - tapOn:
+          id: com.android.systemui:id/back
+
+# permissions
+- runFlow:
+    when:
+      visible: "Allow Spotify to access Bluetooth"
+    commands:
+    - tapOn: "Continue"
+- runFlow:
+    when:
+      visible:
+        id: "com.android.permissioncontroller:id/content_container"
+    commands:
+    - tapOn:
+        id: "com.android.permissioncontroller:id/permission_allow_button"
+
+
+
+# check if user is in the spotify app and is logged in
+- assertVisible:
+    id: "com.spotify.music:id/app_bar"
+    
+- assertVisible: "Profile"
+
+# running assertions
+- runFlow:
+    file: "../assertion.yaml"
+    env:
+      ELEMENTS_TO_CHECK_ARRAY: '["Recents", "Recommended for Today", "Made for You"]'

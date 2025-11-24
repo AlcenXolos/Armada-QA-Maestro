@@ -1,0 +1,15 @@
+appId: com.spotify.music
+---
+
+- tapOn: "Home, Tab 1 of 5"
+- tapOn:
+    id: "com.spotify.music:id/faceheader_image"
+- tapOn: "Settings and privacy"
+- scrollUntilVisible:
+    element:
+      text: "Log out"
+- tapOn: "Log out"
+- assertVisible:
+    id: "com.spotify.music:id/logo_and_text_container"
+- tapOn:
+    id: "com.android.systemui:id/back"

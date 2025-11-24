@@ -1,0 +1,82 @@
+appId: com.spotify.music
+---
+
+- tapOn:
+    id: "com.spotify.music:id/shuffle_button"
+
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/tab_hubs_recycler"
+    commands:
+      - tapOn:
+          id: "com.spotify.music:id/artwork_overlay"
+    label: "Close bottom sheet"
+
+
+# check that the track plays at random and not on the first song
+- copyTextFrom:
+    id: "com.spotify.music:id/title"
+    index: 1
+    label: "Get title of the first track"
+- tapOn:
+    id: "com.spotify.music:id/button_play_and_pause"
+
+- runFlow:
+    when:
+      visible:
+        id: "com.spotify.music:id/ad_info_row"
+    file: "../advertisment_flow.yaml"
+
+- runScript:
+    file: "../../scripts/helper.js"
+    env:
+        TO_CHECK: "song title"
+    label: "Script to check song title"
+- copyTextFrom:
+    id: "com.spotify.music:id/track_info_view_title"
+- assertTrue: ${output.current_song_title != maestro.copiedText}
+
+# check that the track is playing
+- assertVisible:
+    id: "com.spotify.music:id/now_playing_bar_layout"
+    label: "check if track is playing"
+- tapOn:
+    id: "com.spotify.music:id/now_playing_bar_layout"
+
+# - copyTextFrom:
+#     id: "com.spotify.music:id/duration_text"
+
+# - runScript:
+#     file: "../../scripts/helper.js"
+#     env:
+#         TO_CHECK: "time"
+
+- copyTextFrom:
+    id: "com.spotify.music:id/track_info_view_title"
+
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          text: "next"
+
+      - runFlow:
+          when:
+            visible:
+              id: "com.spotify.music:id/ad_info_row"
+          file: "../advertisment_flow.yaml"
+
+      - assertNotVisible: 
+          text: ${maestro.copiedText}
+          label: "check that track changes"
+
+      - waitForAnimationToEnd:
+          timeout: 7000
+
+- assertNotVisible: "Offline"
+
+- assertNotVisible: "high-quality audio options"
+
+- runFlow:
+    file: "queue_flow.yaml"
